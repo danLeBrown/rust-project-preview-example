@@ -12,6 +12,7 @@ pub fn routes() -> Router<AppState> {
         .route("/ready", get(ready))
         .route("/ping", get(ping))
         .route("/stats", get(stats))
+        .route("/version", get(version))
 }
 
 #[derive(Serialize)]
@@ -70,5 +71,18 @@ async fn stats(State(state): State<AppState>) -> Json<StatsResponse> {
     Json(StatsResponse {
         message: "API is capable of accepting requests".to_string(),
         request_demo: true,
+    })
+}
+
+#[derive(Serialize)]
+struct VersionResponse {
+    name: &'static str,
+    version: &'static str,
+}
+
+async fn version() -> Json<VersionResponse> {
+    Json(VersionResponse {
+        name: env!("CARGO_PKG_NAME"),
+        version: env!("CARGO_PKG_VERSION"),
     })
 }
