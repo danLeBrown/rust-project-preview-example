@@ -1,0 +1,15 @@
+**/.dockerignore
+**/.env
+**/.env.*
+**/.git
+**/.gitignore
+**/target
+**/docker-compose*
+**/compose*
+**/Dockerfile*
+**/.idea
+**/.vscode
+**/*.swp
+**/*.rs.bk
+LICENSE
+README.md
